@@ -1,0 +1,488 @@
+---
+title: "IC10-2-1 | Data Preparation with Case 31"
+subtitle: "Employees Federal Credit Union: A Reproducible R and Quarto Workflow"
+author: "Yujia Luo"
+date: "2026-11-15"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Overview {.unnumbered}
+
+This report completes the **IC10-2-1 Data Preparation with Case 31** assignment for IBM 6500. It uses the *Employees Federal Credit Union (EFCU) Member Opinion Survey*, Case Exhibit 31.1 (printed pages 707–709), and the coding conventions in Exhibit 31.2 (printed page 709). The original case describes a membership study intended to understand member attitudes, borrowing behavior, awareness of financial products, and operational effectiveness (printed pages 705–706). The supplied data are a 128-record analytical subset, not the entire sampling frame described in the case narrative.
+
+The workflow documents raw SPSS metadata, fixes label and missing-value problems, demonstrates appropriate reverse coding, evaluates two candidate multi-item indexes, and creates only the index supported by the data. **The source SPSS dataset is never overwritten.**
+
+**Files to place together:** `IC10-2-1_Case31_Data_Preparation.qmd` and `Case 31 Data_efcu_1.sav`. The questionnaire PDF is useful for cross-checking question wording. The completed Quarto render writes `YL_Case31_cleaned.sav` into the same folder.
+
+### Required libraries
+
+```{r}
+#| label: setup
+# Run once in the Positron Console if needed (not inside the QMD):
+# install.packages(c("tidyverse", "haven", "labelled", "psych", "skimr", "knitr"))
+library(tidyverse)
+library(haven)
+library(labelled)
+library(psych)
+library(skimr)
+library(knitr)
+options(digits = 4, scipen = 10)
+```
+
+## 1. Import and inspect the SPSS data
+
+```{r}
+#| label: import-and-inspect
+data_raw <- haven::read_sav("Case 31 Data_efcu_1.sav")
+stopifnot(nrow(data_raw) == 128, ncol(data_raw) == 34)
+c(rows = nrow(data_raw), columns = ncol(data_raw))
+print(names(data_raw))
+dplyr::glimpse(data_raw)
+summary(data_raw)
+# A compact source-data overview:
+skimr::skim(data_raw)
+```
+
+### 1.1 Responses to inspection questions
+
+**1. How many rows and columns are there?** The dataset has **128 respondents and 34 variables**.
+
+**2. What are the variable names?** The 32 questionnaire fields are `q3`–`q27`, `q30`–`q34`, `q37`, and `q38`. The two additional fields are `OverallEmployeePerformace` (spelling preserved from the supplied file) and `employeeperformance`. In the original file, `q28`–`q29` and several other questionnaire questions are not present as analysis variables.
+
+**3. Which are questionnaire items versus precomputed variables?** Numeric `q` fields represent questionnaire responses. The two longer named variables are derived summaries, not independent survey questions. Their values are identical in the supplied data and match the mean of `q3`–`q6`. I therefore retain them in `data_raw` for auditing, but exclude them from the analysis copy.
+
+**4. Variable label versus value label:** A *variable label* explains the meaning of a column (e.g., `q8` concerns borrowing interest rates). *Value labels* map numeric codes to response categories (e.g., `1 = Very High`, `5 = Very Low`). Accurate labels are essential because the same number can mean different things across the questionnaire.
+
+**5. Which variables are missing?** In the imported file, `q7` has **10**, `q8` has **21**, and `q37` has **7** system-missing responses. Another **22 responses in `q12`** were entered as the numeric code `3`, which Exhibit 31.2 identifies as *No answer*. Thus they must be converted to genuine missing values during cleaning.
+
+```{r}
+#| label: missing-raw
+missing_raw <- data_raw |>
+  summarise(across(everything(), ~ sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") |>
+  filter(n_missing > 0)
+knitr::kable(missing_raw, caption = "Raw SPSS system-missing values")
+# q12 code 3 is an additional substantive missing category, not yet NA.
+table(as.numeric(data_raw$q12), useNA = "ifany")
+```
+
+## 2. Create and interpret a data dictionary
+
+```{r}
+#| label: data-dictionary
+data_dictionary <- purrr::imap_dfr(data_raw, function(x, nm) {
+  variable_label <- attr(x, "label")
+  vlabels <- attr(x, "labels")
+  tibble(
+    variable = nm,
+    variable_label = if (is.null(variable_label)) "(not provided)" else variable_label,
+    class = class(x)[1],
+    observed_codes = paste(sort(unique(as.numeric(x[!is.na(x)]))), collapse = ", "),
+    value_labels = if (is.null(vlabels)) "(not provided)" else
+      paste(paste0(names(vlabels), "=", unname(vlabels)), collapse = "; ")
+  )
+})
+knitr::kable(data_dictionary, caption = "SPSS variable and value label audit")
+```
+
+### 2.1 Source dictionary (all 34 variables)
+
+The following table cross-checks the SPSS metadata against the survey questionnaire. A variable's original label is retained here even when it is incorrect, so the audit trail is transparent.
+
+| Variable | Original SPSS variable label | Measurement scale / role | System-missing |
+| --- | --- | --- | --- |
+| `q3` | Employees are Courteous | Ordinal Likert | 0 |
+| `q4` | employees are helpful | Ordinal Likert | 0 |
+| `q5` | employees are professional | Ordinal Likert | 0 |
+| `q6` | employees are available | Ordinal Likert | 0 |
+| `q7` | savings rates | Ordinal Likert | 10 |
+| `q8` | statement frequency | Ordinal Likert | 21 |
+| `q9` | statement frequency | Ordinal frequency (middle optimum) | 0 |
+| `q10` | statement accuracy | Ordinal Likert | 0 |
+| `q11` | statement understandable | Nominal (yes/no) | 0 |
+| `q12` | Account Confidential | Nominal (yes/no) | 0 |
+| `q13` | regular share account | Nominal (3-category awareness) | 0 |
+| `q14` | special subaccounts | Nominal (3-category awareness) | 0 |
+| `q15` | Christmas club account | Nominal (3-category awareness) | 0 |
+| `q16` | IRA | Nominal (3-category awareness) | 0 |
+| `q17` | Master credit card | Nominal (3-category awareness) | 0 |
+| `q18` | signature loans | Nominal (3-category awareness) | 0 |
+| `q19` | new car loans | Nominal (3-category awareness) | 0 |
+| `q20` | late model car loans | Nominal (3-category awareness) | 0 |
+| `q21` | older model car loans | Nominal (3-category awareness) | 0 |
+| `q22` | household goods loans | Nominal (3-category awareness) | 0 |
+| `q23` | recreational loans | Nominal (3-category awareness) | 0 |
+| `q24` | share collateralized loan | Nominal (3-category awareness) | 0 |
+| `q25` | IRA loans | Nominal (3-category awareness) | 0 |
+| `q26` | line of credit loans | Nominal (3-category awareness) | 0 |
+| `q27` | currently have loan | Nominal (yes/no) | 0 |
+| `q30` | CU rates lower | Ordinal Likert | 0 |
+| `q31` | CU confidential | Ordinal Likert | 0 |
+| `q32` | CU is prompt | Ordinal Likert | 0 |
+| `q33` | CU meets needs of members | Ordinal Likert | 0 |
+| `q34` | CU loan applications simple | Ordinal Likert | 0 |
+| `q37` | overall rating | Ordinal Likert | 7 |
+| `OverallEmployeePerformace` | **Unlabeled in source** | Precomputed numeric (excluded) | 0 |
+| `q38` | headquarter | Nominal (yes/no) | 0 |
+| `employeeperformance` | **Unlabeled in source** | Precomputed numeric (excluded) | 0 |
+
+
+### 2.2 Responses to metadata and measurement questions
+
+**Which labels are useful?** The original SPSS labels for `q3`–`q6`, `q10`, `q30`–`q34`, and most service-awareness items identify the intended question. However, the original labels for `q8` and `q9` both say “statement frequency,” although `q8` actually measures the perceived interest rates charged to members borrowing money. The labels for `q12` and `q38` can also be made more precise. Neither precomputed summary has a useful explanatory label.
+
+**Measurement scales:** `q12` and `q38` are **nominal** yes/no categories. `q13`–`q26` distinguish *used*, *aware but not used*, and *unaware*; these are categorical service-engagement states, not a continuous satisfaction measure. `q7` and `q8` are **ordinal** judgments from Very High to Very Low. The agreement items `q3`–`q6` and `q30`–`q34` are individual **ordinal Likert items**; treating their mean as approximately interval is a practical approximation only if they form a coherent scale. `q9` is a frequency scale whose most desirable point is the middle, which limits arithmetic averaging.
+
+**Essential value labels:** `q12 = 3` (No answer), `q13`–`q26 = 3` (Unaware), and `q37 = 6` (No answer) are essential to avoid interpreting nonresponse as meaningful ratings. The intermediate Likert labels (2–4) were absent from many variables and should be filled in, although their verbal meaning is predictable once the full common scale is known.
+
+## 3. Improve variable and value labels
+
+### 3.1 Coding scheme from Exhibit 31.2
+
+| Questionnaire variables | Coding / direction | Measurement use |
+|:--|:--|:--|
+| `q3`–`q6`, `q30`–`q34` | 1=Strongly disagree through 5=Strongly agree | Ordered attitude items |
+| `q7`, `q8` | 1=Very high through 5=Very low; 6=No opinion | Ratings, with 6 missing |
+| `q9` | 1=Too often; 3=About right; 5=Never | Middle is most desirable |
+| `q10` | 1=Excellent through 4=Poor | Reverse to align favorability |
+| `q11`, `q12`, `q27`, `q38` | 1=Yes, 2=No, 3=No answer | Nominal; code 3 missing |
+| `q13`–`q26` | 1=Aware and have used, 2=Aware but not used, 3=Unaware | Distinct service-engagement states |
+| `q37` | 1=Excellent through 5=Very poor; 6=No answer | Reverse to align favorability |
+
+The questionnaire is the authority for the question meanings and response labels, including cases where the old SPSS metadata disagree. The original `q37` value label says “No Opinion” for code 6, whereas Exhibit 31.2 identifies the code as “No answer.” Both are non-ratings and are handled as missing.
+
+```{r}
+#| label: repair-labels
+# Keep data_raw unchanged. Repair metadata in a copy.
+set_codes <- function(x, codes) {
+  val_labels(x) <- codes
+  x
+}
+likert5 <- c("Strongly disagree" = 1, "Disagree" = 2,
+             "Uncertain" = 3, "Agree" = 4, "Strongly agree" = 5)
+awareness3 <- c("Aware and used" = 1, "Aware but not used" = 2,
+                "Unaware" = 3)
+yes_no_na <- c("Yes" = 1, "No" = 2, "No answer" = 3)
+rate6 <- c("Very high" = 1, "High" = 2, "Average" = 3,
+           "Low" = 4, "Very low" = 5, "No opinion" = 6)
+score37 <- c("Excellent" = 1, "Good" = 2, "Average" = 3,
+             "Poor" = 4, "Very poor" = 5, "No answer" = 6)
+
+data_labelled <- data_raw |>
+  mutate(
+    across(c(q3:q6, q30:q34), ~ set_codes(.x, likert5)),
+    across(q13:q26, ~ set_codes(.x, awareness3)),
+    across(c(q11, q12, q27, q38), ~ set_codes(.x, yes_no_na)),
+    across(c(q7, q8), ~ set_codes(.x, rate6)),
+    q37 = set_codes(q37, score37)
+  ) |>
+  labelled::set_variable_labels(
+    q8 = "Perceived borrowing interest rates charged by credit union",
+    q12 = "Confidential handling of member account information",
+    q37 = "Overall rating of credit union management and operation",
+    q38 = "Lives in credit union headquarters area"
+  )
+knitr::kable(data.frame(
+  item = c("q8", "q12", "q37", "q38"),
+  corrected_label = c(var_label(data_labelled$q8),
+                      var_label(data_labelled$q12),
+                      var_label(data_labelled$q37),
+                      var_label(data_labelled$q38))
+))
+```
+
+**Specific q8 correction:** `q8` asks for the respondent's opinion of the credit union's interest charges for borrowing funds, *not* the frequency of account statements. Its variable label is corrected to **“Perceived borrowing interest rates charged by credit union.”** This is an example of why a data dictionary must be checked against the actual questionnaire rather than accepted blindly.
+
+## 4. Prepare an analysis copy and audit missing values
+
+```{r}
+#| label: analysis-copy-and-missing
+# The two precomputed variables are intentionally excluded.
+data <- data_labelled |> select(matches("^q[0-9]+$"))
+stopifnot(ncol(data) == 32)
+# Numeric '3' on q12 means no answer and is not a yes/no judgment.
+# Same protection applies to any future code-3 yes/no cases.
+data <- data |>
+  mutate(
+    across(c(q11, q12, q27, q38),
+           ~ replace(.x, !is.na(.x) & as.numeric(.x) == 3, NA_real_)),
+    across(c(q7, q8, q37),
+           ~ replace(.x, !is.na(.x) & as.numeric(.x) == 6, NA_real_))
+  )
+missing_after <- data |>
+  summarise(across(everything(), ~sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") |>
+  filter(n_missing > 0)
+knitr::kable(missing_after, caption = "Missing values after cleaning")
+```
+
+The analysis retains the **32 question-based variables**. The two precomputed employee-performance columns are excluded to avoid circular reasoning or relying on undocumented index definitions. Although the original derived columns happen to equal the mean of `q3`–`q6`, I rebuild that index only *after* checking scale reliability and factor structure.
+
+| Variable | Raw system NA | Cleaned NA | Reason |
+| --- | --- | --- | --- |
+| `q7` | 10 | 10 | No opinion / no rating |
+| `q8` | 21 | 21 | No opinion / no rating |
+| `q12` | 0 | 22 | Code 3 means no answer; originally stored as numeric |
+| `q37` | 7 | 7 | No opinion / no rating |
+
+
+### 4.1 Check observed code ranges
+
+```{r}
+#| label: range-and-code-check
+value_check <- data |>
+  mutate(across(everything(), as.numeric)) |>
+  pivot_longer(everything(), names_to = "variable", values_to = "code") |>
+  summarise(
+    codes_observed = paste(sort(unique(code[!is.na(code)])), collapse = ", "),
+    n_missing = sum(is.na(code)),
+    pct_missing = round(100 * mean(is.na(code)), 1),
+    .by = variable
+  )
+knitr::kable(value_check, caption = "Observed values and missingness")
+```
+
+**Unexpected values?** All retained *nonmissing* question codes are within the questionnaire's specified response ranges; the main problem is **interpretation**, not impossible numeric values. In particular, raw `q12=3` is an explicitly defined nonresponse code but is not flagged as SPSS system-missing. The absence of code 3 from `q26` is not an error: it simply was not observed in this subset. Questions omitted from the supplied SAV cannot be reconstructed from the questionnaire.
+
+## 5. Recode responses and verify the transformations
+
+For a valid ordered rating with endpoint values 1 and \(k\), reverse coding uses \(x_{rev} = (k+1)-x\). For `q7r`, `q10r`, and `q37r`, higher values represent **more favorable** perceptions. For `q8r`, however, higher values mean **higher perceived borrowing rates charged to members**, which is *not* inherently more favorable for borrowers. Reversing a numeric scale does not itself change the substantive meaning of the item.
+
+```{r}
+#| label: reverse-favorable-ratings
+rate_reversed <- c("Very low" = 1, "Low" = 2,
+                   "Average" = 3, "High" = 4, "Very high" = 5)
+accuracy_reversed <- c("Poor" = 1, "Fair" = 2,
+                       "Good" = 3, "Excellent" = 4)
+overall_reversed <- c("Very poor" = 1, "Poor" = 2,
+                      "Average" = 3, "Good" = 4, "Excellent" = 5)
+data <- data |>
+  mutate(
+    q7r = 6 - as.numeric(q7),
+    q8r = 6 - as.numeric(q8),
+    q10r = 5 - as.numeric(q10),
+    q37r = 6 - as.numeric(q37)
+  ) |>
+  labelled::set_variable_labels(
+    q7r = "Savings rate rating (higher = more favorable)",
+    q8r = "Perceived borrowing rates (higher = higher rates charged)",
+    q10r = "Statement accuracy (higher = more favorable)",
+    q37r = "Overall credit union rating (higher = better)"
+  ) |>
+  labelled::set_value_labels(
+    q7r = rate_reversed,
+    q8r = rate_reversed,
+    q10r = accuracy_reversed,
+    q37r = overall_reversed
+  )
+# Compare each original and reversed item; NA remains NA.
+for (pair in list(c("q7","q7r"), c("q8","q8r"),
+                  c("q10","q10r"), c("q37","q37r"))) {
+  cat("\n", pair[1], "versus", pair[2], "\n")
+  print(data |> count(.data[[pair[1]]], .data[[pair[2]]]))
+}
+```
+
+**Checks:** `q7r`, `q8r`, and `q37r` use `6 - original` (1–5 scales); `q10r` uses `5 - original` (1–4 scale). Missing responses remain missing. A verification cross-tab is generated for each pair of variables; for example, original `q10=1` becomes `q10r=4`, and original `q10=4` becomes `q10r=1`.
+
+### 5.1 Why q9 should not be simply reversed
+
+For `q9` (frequency of financial statements), **3 = About right** is the desired response. Both extremes imply a problem, so `6 - q9` would simply interchange “too often” and “never,” not produce a better-to-worse scale. A more defensible variable is **`q9_about_right` = 1 when q9=3, 0 otherwise**, preserving NA where applicable. In this subset 99 respondents (77.3%) selected “About right” and 29 (22.7%) selected “Not often enough.”
+
+```{r}
+#| label: middle-optimum-q9
+# q9's preferred answer is the MIDDLE (3=About Right).
+# Do not reverse q9 arithmetically; instead define a task-specific flag.
+data <- data |>
+  mutate(q9_about_right = case_when(
+    is.na(q9) ~ NA_real_,
+    as.numeric(q9) == 3 ~ 1,
+    TRUE ~ 0
+  )) |>
+  labelled::set_variable_labels(
+    q9_about_right = "Statements received about right (1=yes, 0=no)"
+  ) |>
+  labelled::set_value_labels(
+    q9_about_right = c("Not about right" = 0, "About right" = 1)
+  )
+knitr::kable(data |> count(q9, q9_about_right))
+```
+
+### 5.2 Service-awareness items: conceptual limitation and practice recode
+
+Questions `q13`–`q26` concern *different products and services*: regular share accounts, IRA services, credit cards, and various loans. A respondent's using a service depends on need and eligibility; using more products is not automatically a better attitude toward the credit union. Consequently, **I do not average these categories into an overall satisfaction score**. A useful descriptive summary would instead report **the percentage aware**, **the percentage who have used each service**, and the **percentage unaware**, item by item.
+
+The instructor's optional exercise asks us to *suppose* the categories are treated as ordered. The next chunk creates `q13_r` through `q26_r`, with `1 = Unaware`, `2 = Aware but not used`, and `3 = Aware and used`. These variables are demonstrations of recoding, **not validly interchangeable interval-scale measurements**.
+
+```{r}
+#| label: awareness-ordinal-demonstration
+# This is an illustrative ordinal recode only, not a satisfaction index:
+# 1 = unaware; 2 = aware/not used; 3 = aware/used.
+awareness_reverse_labels <- c("Unaware" = 1,
+                              "Aware but not used" = 2,
+                              "Aware and used" = 3)
+data <- data |>
+  mutate(across(q13:q26, ~ 4 - as.numeric(.x), .names = "{.col}_r"))
+for (nm in paste0("q", 13:26, "_r")) {
+  val_labels(data[[nm]]) <- awareness_reverse_labels
+  var_label(data[[nm]]) <-
+    paste0("Illustrative awareness/use recode of ", sub("_r$", "", nm),
+           "; higher = has used service")
+}
+knitr::kable(data |> count(q13, q13_r),
+             caption = "Verification of illustrative q13 reverse code")
+```
+
+### 5.3 Selected data-preparation frequencies
+
+| Indicator | Count | Percent of 128 |
+| --- | --- | --- |
+| Statement frequency about right, q9=3 | 99 | 77.3% |
+| Statement frequency not often enough, q9=4 | 29 | 22.7% |
+| Q12 response not provided, raw value 3 | 22 | 17.2% |
+| Valid overall credit-union rating, q37 | 121 | 94.5% |
+
+
+## 6. Evaluate the two candidate multi-item measures
+
+I examined (a) **Employee proficiency** (`q3`–`q6`) and (b) **Operational effectiveness** (`q30`–`q34`). I used corrected item–total correlations, Cronbach's alpha, and a one-factor diagnostic, considering both statistical evidence and the actual questionnaire wording. Reliability alone cannot prove unidimensionality, and these estimates apply only to the 128 observations supplied.
+
+```{r}
+#| label: reliability-and-factors
+employee_items <- data |>
+  select(q3:q6) |>
+  mutate(across(everything(), as.numeric))
+operations_items <- data |>
+  select(q30:q34) |>
+  mutate(across(everything(), as.numeric))
+
+employee_alpha <- psych::alpha(employee_items)
+operations_alpha <- psych::alpha(operations_items)
+employee_fa <- psych::fa(employee_items, nfactors = 1,
+                         rotate = "none", fm = "minres")
+operations_fa <- psych::fa(operations_items, nfactors = 1,
+                           rotate = "none", fm = "minres")
+
+scale_evidence <- tibble(
+  candidate = c("Employee proficiency", "Operational effectiveness"),
+  n_items = c(ncol(employee_items), ncol(operations_items)),
+  raw_alpha = c(employee_alpha$total$raw_alpha,
+                operations_alpha$total$raw_alpha)
+)
+knitr::kable(scale_evidence, digits = 3,
+             caption = "Cronbach's alpha for candidate scales")
+
+item_evidence <- bind_rows(
+  tibble(scale = "Employee", item = names(employee_items),
+         r_drop = employee_alpha$item.stats$r.drop,
+         loading = abs(as.numeric(employee_fa$loadings[,1])),
+         communality = as.numeric(employee_fa$communality)),
+  tibble(scale = "Operations", item = names(operations_items),
+         r_drop = operations_alpha$item.stats$r.drop,
+         loading = abs(as.numeric(operations_fa$loadings[,1])),
+         communality = as.numeric(operations_fa$communality))
+)
+knitr::kable(item_evidence, digits = 3,
+             caption = "Corrected item-total correlation and one-factor diagnostics")
+```
+
+### 6.1 Reliability comparison
+
+| Candidate measure | Items | N (complete) | Raw Cronbach α | Decision |
+| --- | --- | --- | --- | --- |
+| Employee proficiency | q3–q6 | 128 | 0.866 | Create mean index |
+| Operational effectiveness | q30–q34 | 128 | 0.539 | Do not create index |
+
+
+### 6.2 Item–total correlations and one-factor structure
+
+The following values were calculated directly from the supplied SPSS data. The loadings are approximate absolute **principal-axis single-factor** diagnostics; the R code above independently computes the instructor's preferred **MINRES** single-factor solution. Small numerical differences may appear after the local R render.
+
+| Measure | Item | Corrected item–total r | Approx. one-factor loading |
+| --- | --- | --- | --- |
+| Employee | q3 | 0.657 | 0.722 |
+| Employee | q4 | 0.823 | 0.923 |
+| Employee | q5 | 0.733 | 0.792 |
+| Employee | q6 | 0.673 | 0.729 |
+| Operations | q30 | 0.324 | 0.402 |
+| Operations | q31 | 0.287 | 0.379 |
+| Operations | q32 | 0.483 | 0.786 |
+| Operations | q33 | 0.222 | 0.295 |
+| Operations | q34 | 0.216 | 0.354 |
+
+
+**Employee proficiency interpretation.** The four questions describe staff being **courteous (`q3`), helpful (`q4`), professional (`q5`), and available (`q6`)**. They have a coherent meaning, a strong Cronbach alpha (**0.866**), positive corrected item–total correlations (approximately **0.657–0.823**), and strong common-factor loadings (about **0.72–0.92**). There is no indication of a negatively worded item needing reversal. A one-factor interpretation is reasonable, so a mean index is justified.
+
+**Operational effectiveness interpretation.** These five questions mix interest-rate perceptions, confidentiality, loan-processing speed, service adequacy, and application simplicity. Their raw alpha is **0.539**, and corrected item–total correlations are generally weak (approximately **0.216–0.483**). The one-factor pattern is uneven, especially for `q33` (needs met) and `q34` (application simplicity). This is consistent with several different operational dimensions, rather than one tightly shared construct. **I do not create an operational-effectiveness composite**; I would present individual items and examine their relationships separately in later analysis.
+
+## 7. Construct the justified index
+
+```{r}
+#| label: create-supported-index
+# The operational-effectiveness index is deliberately NOT created.
+# Mean index retains the original 1-5 metric; all-missing rows become NA.
+data <- data |>
+  mutate(
+    employee_proficiency_index = rowMeans(
+      pick(q3:q6) |> mutate(across(everything(), as.numeric)),
+      na.rm = TRUE
+    ),
+    employee_proficiency_index = if_else(
+      is.nan(employee_proficiency_index), NA_real_, employee_proficiency_index
+    )
+  ) |>
+  labelled::set_variable_labels(
+    employee_proficiency_index = "Mean of q3–q6; higher = stronger employee proficiency"
+  )
+summary(data$employee_proficiency_index)
+stopifnot(nrow(data) == nrow(data_raw))
+knitr::kable(data |> select(q3:q6, employee_proficiency_index) |> head(8),
+             digits = 2, caption = "First eight verified employee index values")
+```
+
+I computed the mean across `q3`–`q6` for each respondent, using all available answers. This preserves the original **1–5** metric. The sample mean is **4.205**, with an observed range of **2.75–5.00**; higher scores indicate stronger perceived employee proficiency. No operational-effectiveness index is created, as the results do not support it.
+
+## 8. Data preparation narrative
+
+::: {.callout-note title="Summary of preparation decisions"}
+
+I imported the original `.sav` file with `haven::read_sav()` and retained the unchanged object as `data_raw`. I reviewed 34 SPSS columns against Exhibit 31.1 and assembled a data dictionary documenting variable labels, observed values, and the measurement level. Two precomputed employee-performance columns were excluded from the analysis copy, leaving 32 questionnaire variables.
+
+I corrected incomplete agreement and awareness labels, documented the missing "Unaware" category, repaired mislabeled `q8`, clarified other variable labels, and treated nonresponse as missing rather than numeric ratings. The imported system-missing counts were 10 (`q7`), 21 (`q8`), and 7 (`q37`); I additionally converted 22 `q12=3` cases to `NA` because they mean "No answer." The original coded responses were not otherwise altered.
+
+I reversed the direction of `q7`, `q8`, `q10`, and `q37` into clearly labeled new variables and verified changes by cross-tabulating each before/after pair. I distinguished the direction of perceived borrowing rates (`q8r`) from their favorability. I avoided inappropriate arithmetic reversal of `q9` by creating an "about right" indicator. For the instructor's exploratory exercise, I reversed the labels of awareness/use categories `q13`–`q26`, while keeping these service-specific categories separate rather than averaging them.
+
+Employee proficiency (`q3`–`q6`) showed strong internal consistency (alpha 0.866) and a coherent one-factor pattern, supporting a mean index. Operational effectiveness (`q30`–`q34`) had weaker reliability (alpha 0.539) and uneven item-level diagnostics, so no combined operational index was created. Important limitations include the small supplied subset, the absence of other questionnaire questions and open-ended responses, and uncertainty about how precomputed source columns were originally constructed. No inferential population-level claims are made.
+
+:::
+
+## 9. Export a new SPSS file
+
+The following code writes the final labelled and recoded data to a **new SPSS `.sav` file** named with my initials and the word *cleaned*. The original source file remains unchanged. This code runs when the QMD is rendered successfully in Positron.
+
+```{r}
+#| label: export-cleaned-spss
+# This file will be generated on successful rendering in Positron.
+# Use initials YL to satisfy the instructor's file-naming requirement.
+haven::write_sav(data, "YL_Case31_cleaned.sav")
+cat("Saved:", "YL_Case31_cleaned.sav", " | rows:", nrow(data),
+    " | columns:", ncol(data), "\n")
+```
+
+## Appendix: Source materials, GitHub repository, and GitHub Pages
+
+- [GitHub repository — verified](https://github.com/erttbx/-Data-Preparation-with-Case-31)
+- [GitHub Pages report](https://erttbx.github.io/-Data-Preparation-with-Case-31/IC10-2-1_Case31_Data_Preparation.html)
+
