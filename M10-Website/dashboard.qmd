@@ -1,0 +1,388 @@
+---
+title: "Case 31 | Member Insights"
+author: "Yujia Luo"
+format:
+  dashboard:
+    orientation: rows
+    scrolling: true
+    theme: [cosmo, theme.scss]
+    css: styles.css
+execute:
+  echo: false
+  warning: false
+---
+
+
+
+# Overview
+
+## Row
+
+::: {.valuebox icon="people" color="primary"}
+Records in the supplied file
+
+128
+:::
+
+::: {.valuebox icon="chat-heart" color="primary"}
+Courteous employees — agree / strongly agree
+
+89.8%
+:::
+
+::: {.valuebox icon="megaphone" color="secondary"}
+Largest service awareness gap — Regular share accounts
+
+64.8%
+:::
+
+## Row
+
+### Service awareness gaps
+
+![Horizontal bars showing the five services with the largest unaware percentages.](figures/fig-awareness.svg)
+
+### Employee service ratings
+
+![Bars showing agreement with courteous, helpful, professional, and available employee statements.](figures/fig-employee.svg)
+
+## Row
+
+### Decision notes
+
+
+**Audience:** a credit union marketing or member-services manager.
+
+**Communication priority:** Regular share accounts has the largest observed unaware share (64.8%). Verify the item coding and product relevance before selecting a communication campaign.
+
+**Service priority:** availability receives the lowest agreement among these four employee items (78.9%). A follow-up study could examine hours, channels, or wait times; these data alone do not identify the cause.
+
+**Next step:** combine awareness findings with product eligibility, demand, and borrowing data before making an investment decision. High unawareness does not establish unmet demand.
+
+[Home](index.html) · [Listings](listings.html) · [Source and methods](#methods)
+
+
+# Detail
+
+## Row
+
+### Awareness and use across services
+
+![Stacked bars for each service split into used, aware but unused, and unaware. Each bar totals 100 percent.](figures/fig-service-detail.svg)
+
+## Row
+
+### Headquarters-area comparison
+
+![Grouped bars comparing employee agreement percentages for members inside and outside the headquarters area.](figures/fig-location.svg)
+
+### Interpretation
+
+The comparison uses Q38: 1 = lives in the headquarters area and 2 = does not. Percentages use valid item responses within each group. Differences are descriptive and have not been tested for statistical significance. The groups may also differ on unmeasured characteristics.
+
+## Row
+
+### Detailed service measures
+
+```{=html}
+<table class="dataframe table table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Service</th>
+      <th>Valid n</th>
+      <th>Used</th>
+      <th>Aware, unused</th>
+      <th>Unaware</th>
+    </tr>
+    <tr>
+      <th>Question</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>q13</th>
+      <td>Regular share accounts</td>
+      <td>128</td>
+      <td>10.2%</td>
+      <td>25.0%</td>
+      <td>64.8%</td>
+    </tr>
+    <tr>
+      <th>q14</th>
+      <td>Special subaccounts</td>
+      <td>128</td>
+      <td>9.4%</td>
+      <td>54.7%</td>
+      <td>35.9%</td>
+    </tr>
+    <tr>
+      <th>q15</th>
+      <td>Christmas club accounts</td>
+      <td>128</td>
+      <td>8.6%</td>
+      <td>58.6%</td>
+      <td>32.8%</td>
+    </tr>
+    <tr>
+      <th>q16</th>
+      <td>Individual retirement accounts</td>
+      <td>128</td>
+      <td>22.7%</td>
+      <td>50.0%</td>
+      <td>27.3%</td>
+    </tr>
+    <tr>
+      <th>q17</th>
+      <td>MasterCard credit cards</td>
+      <td>128</td>
+      <td>43.8%</td>
+      <td>44.5%</td>
+      <td>11.7%</td>
+    </tr>
+    <tr>
+      <th>q18</th>
+      <td>Signature loans</td>
+      <td>128</td>
+      <td>14.8%</td>
+      <td>81.2%</td>
+      <td>3.9%</td>
+    </tr>
+    <tr>
+      <th>q19</th>
+      <td>New car loans</td>
+      <td>128</td>
+      <td>18.8%</td>
+      <td>77.3%</td>
+      <td>3.9%</td>
+    </tr>
+    <tr>
+      <th>q20</th>
+      <td>Late model car loans</td>
+      <td>128</td>
+      <td>10.9%</td>
+      <td>79.7%</td>
+      <td>9.4%</td>
+    </tr>
+    <tr>
+      <th>q21</th>
+      <td>Older model car loans</td>
+      <td>128</td>
+      <td>9.4%</td>
+      <td>64.8%</td>
+      <td>25.8%</td>
+    </tr>
+    <tr>
+      <th>q22</th>
+      <td>Household/appliance loans</td>
+      <td>128</td>
+      <td>8.6%</td>
+      <td>62.5%</td>
+      <td>28.9%</td>
+    </tr>
+    <tr>
+      <th>q23</th>
+      <td>Recreational loans</td>
+      <td>128</td>
+      <td>10.2%</td>
+      <td>46.9%</td>
+      <td>43.0%</td>
+    </tr>
+    <tr>
+      <th>q24</th>
+      <td>Share collateralized loans</td>
+      <td>128</td>
+      <td>1.6%</td>
+      <td>44.5%</td>
+      <td>53.9%</td>
+    </tr>
+    <tr>
+      <th>q25</th>
+      <td>IRA loans</td>
+      <td>128</td>
+      <td>3.1%</td>
+      <td>35.9%</td>
+      <td>60.9%</td>
+    </tr>
+    <tr>
+      <th>q26</th>
+      <td>Line of credit loans</td>
+      <td>128</td>
+      <td>37.5%</td>
+      <td>62.5%</td>
+      <td>0.0%</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+# Methods {#methods}
+
+## Row
+
+### Data provenance and scope
+
+The dashboard uses `data/case31.csv`, an unchanged copy of `YL_Case31_cleaned_preview.csv` from my earlier Case 31 preparation assignment. It is a classroom dataset, not live client information. The analysis uses original question columns (`q3`–`q6`, `q13`–`q26`, and `q38`), rather than the added reversed columns.
+
+[Source CSV and preparation files](https://github.com/erttbx/-Data-Preparation-with-Case-31) · [Questionnaire and case description](https://github.com/erttbx/-Data-Preparation-with-Case-31/blob/main/Case%2031%20-%20Employees%20Federal%20Credit%20Union.PDF)
+
+The supplied file has **128 records**. The textbook narrative on printed page 706 describes 125 returned questionnaires and two exclusions. That narrative would imply 123 usable cases. I retain the provided file for this practice dashboard and report its actual size; I do not silently remove five records without a documented rule.
+
+### Measures and denominators
+
+- **Employee agreement (Q3–Q6):** responses 4 or 5 divided by responses 1–5, multiplied by 100. Higher agreement is more favorable.
+- **Service awareness/use (Q13–Q26):** 1 = aware and used, 2 = aware but not used, 3 = unaware. Each percentage uses valid responses 1–3 for that service.
+- **Location (Q38):** 1 = headquarters area; 2 = outside. Group comparisons require a valid location and a valid employee-item response.
+- Invalid or missing item values are excluded only from the affected measure. No imputation or survey weights are used.
+
+## Row
+
+### Quality checks
+
+```{=html}
+<table class="dataframe table table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Valid</th>
+      <th>Missing</th>
+      <th>Invalid, nonmissing</th>
+    </tr>
+    <tr>
+      <th>Question</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>q3</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q4</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q5</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q6</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q13</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q14</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q15</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q16</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q17</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q18</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q19</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q20</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q21</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q22</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q23</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q24</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q25</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q26</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>q38</th>
+      <td>128</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Reproducibility and limitations
+
+The analysis template in `source/dashboard-template.md` contains executable Python. Run `python build_dashboard.py` to recalculate every chart and table from the included CSV, then run `quarto render` to generate the website. `dashboard.qmd` is the generated Markdown-only dashboard. This build executes Python directly; Quarto renders the resulting layout.
+
+The dataset is cross-sectional, the supplied file and case narrative disagree on sample size, and no population weighting is available. Associations and awareness gaps do not demonstrate causal effects or expected campaign returns. The unusually high unawareness for regular share accounts should be checked against the original coding before operational use.
+
+[Quarto dashboard documentation](https://quarto.org/docs/dashboards/) · [Return to Home](index.html)

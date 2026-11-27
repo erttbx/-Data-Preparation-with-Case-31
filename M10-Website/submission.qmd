@@ -1,0 +1,49 @@
+---
+title: "Hands-on Website Practice"
+subtitle: "Sharing Outputs with the Audience"
+author: "Yujia Luo"
+date: "2026-11-27"
+format:
+  html:
+    toc: true
+---
+
+## Website and source
+
+[Open the published website](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/){.badge-link}
+[Open the GitHub project files](https://github.com/erttbx/-Data-Preparation-with-Case-31/tree/main/M10-Website){.badge-link}
+
+The project is in its own `M10-Website` folder within my existing Case 31 repository. All website QMD files, configuration, CSS/SCSS, analysis code, input data, project entries, and rendered website files are included.
+
+## Website components
+
+| Component | Direct link | What it demonstrates |
+|---|---|---|
+| Home | [Home page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/index.html) | Biography, career direction, skills, and education; selected photograph still pending |
+| Dashboard | [Case 31 dashboard](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/dashboard.html) | Native Quarto dashboard with value boxes, charts, tables, and methods |
+| CSS / SCSS | [Styling page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/css-scss.html) | CSS rules, SCSS variables/mixins, responsive layout, and live styling examples |
+| Listings | [Listings page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/listings.html) | Automatically generated project cards with categories, search, and sorting |
+
+## Dashboard evidence
+
+The dashboard uses the 128-record Case 31 classroom analysis file from my previous data-preparation assignment. The percentage agreeing or strongly agreeing that employees are courteous is 89.8%; helpful, 88.3%; professional, 82.0%; and available, 78.9%. Each measure has 128 valid responses. Service-awareness results and headquarters-area comparisons are also included.
+
+Python calculates the statistics and charts before Quarto renders the dashboard layout. The source template, build script, CSV, and generated metrics are included for reproducibility. The methods tab identifies valid response codes, missing-value handling, denominators, and the difference between the supplied file's 128 records and the textbook narrative's usable-response count.
+
+## Organization and application
+
+The `_quarto.yml` file connects the four required pages through a shared navigation menu. The CSS/SCSS page both explains and demonstrates the styling used on the site. The Listings page builds its collection from three separate project documents. The Case 31 entry links to computed results, while the SEO and GA4 entries are explicitly labeled plans.
+
+For the later portfolio project, these practice components can sit under a dropdown menu, while the main navigation highlights Digital Marketing Projects, Marketing Analytics Projects, and Resume. A GA4 traffic study and a Revealjs presentation can be entries within Marketing Analytics.
+
+## Reflection on communicating analytical work
+
+The main design decision is to make the evidence and its limitations easy to find. The homepage introduces my direction and skills; the dashboard summarizes what the data show; the methods document how each measure is computed; and the project listing helps different audiences find relevant work. Shared styling keeps the pages visually consistent without obscuring the analytical content.
+
+## References
+
+- [Quarto: Creating a Website](https://quarto.org/docs/websites/)
+- [Quarto: Dashboards](https://quarto.org/docs/dashboards/)
+- [Quarto: HTML Theming](https://quarto.org/docs/output-formats/html-themes.html)
+- [Quarto: Document Listings](https://quarto.org/docs/websites/website-listings.html)
+- [My Case 31 source repository](https://github.com/erttbx/-Data-Preparation-with-Case-31)

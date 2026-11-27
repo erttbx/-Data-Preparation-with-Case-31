@@ -1,0 +1,310 @@
+[
+  {
+    "objectID": "submission.html",
+    "href": "submission.html",
+    "title": "Hands-on Website Practice",
+    "section": "",
+    "text": "Open the published website Open the GitHub project files\nThe project is in its own M10-Website folder within my existing Case 31 repository. All website QMD files, configuration, CSS/SCSS, analysis code, input data, project entries, and rendered website files are included."
+  },
+  {
+    "objectID": "submission.html#website-and-source",
+    "href": "submission.html#website-and-source",
+    "title": "Hands-on Website Practice",
+    "section": "",
+    "text": "Open the published website Open the GitHub project files\nThe project is in its own M10-Website folder within my existing Case 31 repository. All website QMD files, configuration, CSS/SCSS, analysis code, input data, project entries, and rendered website files are included."
+  },
+  {
+    "objectID": "submission.html#website-components",
+    "href": "submission.html#website-components",
+    "title": "Hands-on Website Practice",
+    "section": "Website components",
+    "text": "Website components\n\n\n\nComponent\nDirect link\nWhat it demonstrates\n\n\n\n\nHome\nHome page\nBiography, career direction, skills, and education; selected photograph still pending\n\n\nDashboard\nCase 31 dashboard\nNative Quarto dashboard with value boxes, charts, tables, and methods\n\n\nCSS / SCSS\nStyling page\nCSS rules, SCSS variables/mixins, responsive layout, and live styling examples\n\n\nListings\nListings page\nAutomatically generated project cards with categories, search, and sorting"
+  },
+  {
+    "objectID": "submission.html#dashboard-evidence",
+    "href": "submission.html#dashboard-evidence",
+    "title": "Hands-on Website Practice",
+    "section": "Dashboard evidence",
+    "text": "Dashboard evidence\nThe dashboard uses the 128-record Case 31 classroom analysis file from my previous data-preparation assignment. The percentage agreeing or strongly agreeing that employees are courteous is 89.8%; helpful, 88.3%; professional, 82.0%; and available, 78.9%. Each measure has 128 valid responses. Service-awareness results and headquarters-area comparisons are also included.\nPython calculates the statistics and charts before Quarto renders the dashboard layout. The source template, build script, CSV, and generated metrics are included for reproducibility. The methods tab identifies valid response codes, missing-value handling, denominators, and the difference between the supplied file’s 128 records and the textbook narrative’s usable-response count."
+  },
+  {
+    "objectID": "submission.html#organization-and-application",
+    "href": "submission.html#organization-and-application",
+    "title": "Hands-on Website Practice",
+    "section": "Organization and application",
+    "text": "Organization and application\nThe _quarto.yml file connects the four required pages through a shared navigation menu. The CSS/SCSS page both explains and demonstrates the styling used on the site. The Listings page builds its collection from three separate project documents. The Case 31 entry links to computed results, while the SEO and GA4 entries are explicitly labeled plans.\nFor the later portfolio project, these practice components can sit under a dropdown menu, while the main navigation highlights Digital Marketing Projects, Marketing Analytics Projects, and Resume. A GA4 traffic study and a Revealjs presentation can be entries within Marketing Analytics."
+  },
+  {
+    "objectID": "submission.html#reflection-on-communicating-analytical-work",
+    "href": "submission.html#reflection-on-communicating-analytical-work",
+    "title": "Hands-on Website Practice",
+    "section": "Reflection on communicating analytical work",
+    "text": "Reflection on communicating analytical work\nThe main design decision is to make the evidence and its limitations easy to find. The homepage introduces my direction and skills; the dashboard summarizes what the data show; the methods document how each measure is computed; and the project listing helps different audiences find relevant work. Shared styling keeps the pages visually consistent without obscuring the analytical content."
+  },
+  {
+    "objectID": "submission.html#references",
+    "href": "submission.html#references",
+    "title": "Hands-on Website Practice",
+    "section": "References",
+    "text": "References\n\nQuarto: Creating a Website\nQuarto: Dashboards\nQuarto: HTML Theming\nQuarto: Document Listings\nMy Case 31 source repository"
+  },
+  {
+    "objectID": "projects/ga4.html",
+    "href": "projects/ga4.html",
+    "title": "Portfolio Traffic: GA4 Measurement Plan",
+    "section": "",
+    "text": "Measurement plan. GA4 is not installed in this practice build, and no traffic metrics are claimed. This project belongs inside the future Marketing Analytics collection."
+  },
+  {
+    "objectID": "projects/ga4.html#status-and-placement",
+    "href": "projects/ga4.html#status-and-placement",
+    "title": "Portfolio Traffic: GA4 Measurement Plan",
+    "section": "",
+    "text": "Measurement plan. GA4 is not installed in this practice build, and no traffic metrics are claimed. This project belongs inside the future Marketing Analytics collection."
+  },
+  {
+    "objectID": "projects/ga4.html#managerial-question-and-audience",
+    "href": "projects/ga4.html#managerial-question-and-audience",
+    "title": "Portfolio Traffic: GA4 Measurement Plan",
+    "section": "Managerial question and audience",
+    "text": "Managerial question and audience\nWhich portfolio pages help a recruiter or hiring manager discover relevant work and continue to a resume or project report?"
+  },
+  {
+    "objectID": "projects/ga4.html#proposed-data-and-methods",
+    "href": "projects/ga4.html#proposed-data-and-methods",
+    "title": "Portfolio Traffic: GA4 Measurement Plan",
+    "section": "Proposed data and methods",
+    "text": "Proposed data and methods\nAfter a GA4 property and measurement ID are supplied, verify installation and event behavior before collecting a baseline. Summarize users, sessions, engagement, page paths, and validated resume or project-link actions. Compare device categories and acquisition channels only when counts and date ranges support a useful comparison."
+  },
+  {
+    "objectID": "projects/ga4.html#expected-impact-and-limitations",
+    "href": "projects/ga4.html#expected-impact-and-limitations",
+    "title": "Portfolio Traffic: GA4 Measurement Plan",
+    "section": "Expected impact and limitations",
+    "text": "Expected impact and limitations\nThe analysis would inform navigation and content improvements. Low traffic, consent choices, internal visits, and incomplete event coverage can affect interpretation. Describe observed associations without claiming that a page change caused a behavioral difference."
+  },
+  {
+    "objectID": "projects/ga4.html#presentation-plan",
+    "href": "projects/ga4.html#presentation-plan",
+    "title": "Portfolio Traffic: GA4 Measurement Plan",
+    "section": "Presentation plan",
+    "text": "Presentation plan\nA Revealjs presentation could summarize the business question, validated data coverage, visual findings, limitations, and recommendations. It can be linked from this project within Marketing Analytics in the final portfolio."
+  },
+  {
+    "objectID": "listings.html",
+    "href": "listings.html",
+    "title": "Organizing projects with Listings",
+    "section": "",
+    "text": "A Quarto listing builds a collection of links from project documents and their metadata. Instead of manually rebuilding a project index every time I add a report, I can place a QMD in a selected directory and supply its title, description, and categories. The next website render updates the collection.\nFor my portfolio, I can maintain separate listings for Digital Marketing Projects and Marketing Analytics Projects. A future GA4 website-traffic analysis and a Revealjs presentation can appear as projects within Marketing Analytics rather than becoming separate top-level tabs."
+  },
+  {
+    "objectID": "listings.html#what-a-listing-provides",
+    "href": "listings.html#what-a-listing-provides",
+    "title": "Organizing projects with Listings",
+    "section": "",
+    "text": "A Quarto listing builds a collection of links from project documents and their metadata. Instead of manually rebuilding a project index every time I add a report, I can place a QMD in a selected directory and supply its title, description, and categories. The next website render updates the collection.\nFor my portfolio, I can maintain separate listings for Digital Marketing Projects and Marketing Analytics Projects. A future GA4 website-traffic analysis and a Revealjs presentation can appear as projects within Marketing Analytics rather than becoming separate top-level tabs."
+  },
+  {
+    "objectID": "listings.html#working-project-collection",
+    "href": "listings.html#working-project-collection",
+    "title": "Organizing projects with Listings",
+    "section": "Working project collection",
+    "text": "Working project collection\nUse the category controls or search box to explore these examples. The Case 31 project has computed results. The SEO and GA4 entries are clearly labeled project plans, so they do not imply completed client analysis.\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\nCase 31: Member Insights\n\n\n\nMarketing Analytics\n\nSurvey Research\n\n\n\nAn executed dashboard of service awareness and employee ratings.\n\n\n\n\n\n\n\n\n\nLocal SEO: Audit Plan\n\n\n\nDigital Marketing\n\nSEO\n\n\n\nA proposed workflow for connecting search visibility to consultation inquiries.\n\n\n\n\n\n\n\n\n\nPortfolio Traffic: GA4 Measurement Plan\n\n\n\nMarketing Analytics\n\nWeb Analytics\n\n\n\nA proposed project for measuring how visitors explore and use this portfolio.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "listings.html#how-this-page-is-generated",
+    "href": "listings.html#how-this-page-is-generated",
+    "title": "Organizing projects with Listings",
+    "section": "How this page is generated",
+    "text": "How this page is generated\nlisting:\n  id: project-list\n  contents: projects\n  type: grid\n  grid-columns: 2\n  sort: \"title asc\"\n  fields: [title, description, categories]\n  categories: true\n  filter-ui: true\n  sort-ui: true\nEach project is a separate document. For example:\ntitle: \"Case 31: Member Insights\"\ndescription: \"An executed dashboard of service awareness and employee ratings.\"\ncategories: [Marketing Analytics, Survey Research]\nThe directory supplies the content. The fields setting chooses the information shown on each card; categories groups related work; filter-ui provides text search; and sort-ui lets the reader change the order. A listing is a discovery layer, while a dashboard is a focused analytical view."
+  },
+  {
+    "objectID": "listings.html#design-choices-for-the-final-portfolio",
+    "href": "listings.html#design-choices-for-the-final-portfolio",
+    "title": "Organizing projects with Listings",
+    "section": "Design choices for the final portfolio",
+    "text": "Design choices for the final portfolio\nI would lead each project with a managerial question, document the data and methods, and distinguish evidence from recommendations. A short description helps a hiring manager decide which project to open. Consistent categories make SEO, survey research, and web analytics easy to compare. As the collection grows, pagination can keep the page manageable."
+  },
+  {
+    "objectID": "listings.html#reference",
+    "href": "listings.html#reference",
+    "title": "Organizing projects with Listings",
+    "section": "Reference",
+    "text": "Reference\nQuarto: Document Listings, accessed November 27, 2026."
+  },
+  {
+    "objectID": "css-scss.html",
+    "href": "css-scss.html",
+    "title": "Styling with CSS & SCSS",
+    "section": "",
+    "text": "CSS controls the appearance of the generated HTML: spacing, color, typography, layout, and responsive behavior. SCSS adds variables, nesting, and reusable mixins before being compiled to CSS. Visitors receive compiled CSS; they do not need an SCSS compiler.\n\n\n\n\n\n\n\n\nFile\nResponsibility\nExample on this site\n\n\n\n\n_quarto.yml\nConnect content, navigation, formats, and theme files\nFour separate top-level pages\n\n\ntheme.scss\nSet Quarto/Bootstrap theme variables and reusable rules\nTeal primary color and insight panels\n\n\nstyles.css\nAdd targeted styles for page components\nHome layout, focus outlines, and mobile stacking"
+  },
+  {
+    "objectID": "css-scss.html#what-each-layer-does",
+    "href": "css-scss.html#what-each-layer-does",
+    "title": "Styling with CSS & SCSS",
+    "section": "",
+    "text": "CSS controls the appearance of the generated HTML: spacing, color, typography, layout, and responsive behavior. SCSS adds variables, nesting, and reusable mixins before being compiled to CSS. Visitors receive compiled CSS; they do not need an SCSS compiler.\n\n\n\n\n\n\n\n\nFile\nResponsibility\nExample on this site\n\n\n\n\n_quarto.yml\nConnect content, navigation, formats, and theme files\nFour separate top-level pages\n\n\ntheme.scss\nSet Quarto/Bootstrap theme variables and reusable rules\nTeal primary color and insight panels\n\n\nstyles.css\nAdd targeted styles for page components\nHome layout, focus outlines, and mobile stacking"
+  },
+  {
+    "objectID": "css-scss.html#connect-the-theme-to-quarto",
+    "href": "css-scss.html#connect-the-theme-to-quarto",
+    "title": "Styling with CSS & SCSS",
+    "section": "Connect the theme to Quarto",
+    "text": "Connect the theme to Quarto\nformat:\n  html:\n    theme: [cosmo, theme.scss]\n    css: styles.css\n    toc: true\n    code-copy: true\nQuarto starts with the Cosmo theme, applies my SCSS customizations, and loads the additional CSS file. Keeping these settings in the project configuration gives the regular website pages a consistent appearance."
+  },
+  {
+    "objectID": "css-scss.html#scss-variables-mixins-and-nesting",
+    "href": "css-scss.html#scss-variables-mixins-and-nesting",
+    "title": "Styling with CSS & SCSS",
+    "section": "SCSS: variables, mixins, and nesting",
+    "text": "SCSS: variables, mixins, and nesting\nThis example is implemented in theme.scss:\n/*-- scss:defaults --*/\n$primary: #146b72;\n$body-color: #182e3c;\n$font-size-root: 17px;\n\n/*-- scss:rules --*/\n$accent: #146b72;\n@mixin panel-accent($color) {\n  border-left: 4px solid $color;\n  padding: 1.1rem 1.3rem;\n  background: mix(white, $color, 94%);\n}\n.insight-panel {\n  @include panel-accent($accent);\n  border-radius: 0 .5rem .5rem 0;\n  h3 { color: $accent; margin-top: 0; }\n}\nThe $accent variable avoids repeating a color value. The mixin bundles panel rules for reuse. The nested h3 selector targets headings inside the insight panel. Quarto compiles these instructions during rendering.\n\nLive SCSS example\nThis panel uses the actual .insight-panel class above. Its colored edge and heading help a reader find an interpretation after a chart."
+  },
+  {
+    "objectID": "css-scss.html#css-a-reusable-metric-card",
+    "href": "css-scss.html#css-a-reusable-metric-card",
+    "title": "Styling with CSS & SCSS",
+    "section": "CSS: a reusable metric card",
+    "text": "CSS: a reusable metric card\n.demo-card {\n  padding: 1.2rem;\n  border: 1px solid #d9e3e8;\n  border-radius: .7rem;\n  background: #f4f8fa;\n  max-width: 35rem;\n}\n.metric-value {\n  font-size: 2rem;\n  color: #146b72;\n  font-weight: 700;\n}\n\nIllustrative metric card\n128\nRecords in the provided Case 31 analysis file. This is a file count, not the textbook’s reported usable-response total.\n\nThe class selector is reusable on multiple elements. A class is preferable to an ID for repeated cards, because an ID should identify a single element on a page."
+  },
+  {
+    "objectID": "css-scss.html#responsive-layout-and-accessibility",
+    "href": "css-scss.html#responsive-layout-and-accessibility",
+    "title": "Styling with CSS & SCSS",
+    "section": "Responsive layout and accessibility",
+    "text": "Responsive layout and accessibility\n.hero-grid {\n  display: grid;\n  grid-template-columns: 1fr 230px;\n  gap: 3rem;\n  align-items: center;\n}\n@media (max-width: 720px) {\n  .hero-grid { grid-template-columns: 1fr; }\n  .page-links { grid-template-columns: 1fr; }\n}\na:focus-visible, button:focus-visible {\n  outline: 3px solid #cb7a24;\n  outline-offset: 4px;\n}\nThe desktop homepage places the biography next to the photo area. On narrow screens, the elements stack into one column. Relative font sizes, visible keyboard focus, readable text colors, meaningful link labels, and semantic headings make the site easier to use. Color accompanies text and does not serve as the only carrier of meaning."
+  },
+  {
+    "objectID": "css-scss.html#scope-cascade-and-maintenance",
+    "href": "css-scss.html#scope-cascade-and-maintenance",
+    "title": "Styling with CSS & SCSS",
+    "section": "Scope, cascade, and maintenance",
+    "text": "Scope, cascade, and maintenance\nA rule such as h1 applies broadly; .hero h1 is more specific and only changes the homepage hero. I use component classes to limit unintended effects and avoid !important except where the link style needs to remain readable on a filled background. After changing a shared rule, I review all regular pages and the dashboard because the dashboard has its own layout.\nTo change the visual identity, I can update $primary and $accent in the SCSS file and the matching custom CSS colors, then render again. To add a new component, I can create a descriptive class instead of embedding repeated inline styles in each QMD."
+  },
+  {
+    "objectID": "css-scss.html#reference",
+    "href": "css-scss.html#reference",
+    "title": "Styling with CSS & SCSS",
+    "section": "Reference",
+    "text": "Reference\nQuarto: HTML Theming, accessed November 27, 2026."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "",
+    "text": "MARKETING · ANALYTICS · CUSTOMER INSIGHTS\n\n\nI’m Yujia Luo, a graduate student in Digital Marketing & Analytics at Cal Poly Pomona. My interests connect search marketing, customer research, and practical business analysis.\nExplore the dashboard Browse project examples\n\n\n\nYL\nProfile photograph pending\nThis draft uses initials until my selected photograph is added."
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "About me",
+    "text": "About me\nMy background combines information science, business analytics, and digital marketing. I have experience using data to understand customer behavior, evaluate marketing activity, and support operational decisions. I want to make analytical work useful to managers through clear explanations and reproducible reports."
+  },
+  {
+    "objectID": "index.html#career-direction",
+    "href": "index.html#career-direction",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "Career direction",
+    "text": "Career direction\nMy goal is to work as a Marketing Analyst or Search Engine Marketing Specialist, using SEO, paid search, and customer insights to improve how people discover and engage with a business. I am especially interested in connecting search visibility to meaningful customer actions rather than reporting traffic alone."
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "Skills",
+    "text": "Skills\n\n\n\n\n\n\n\nArea\nTools and applications\n\n\n\n\nData analysis\nPython, R, SQL, Excel; cleaning, summarizing, and visualizing data\n\n\nMarketing measurement\nGA4, Looker Studio, SEO audits, keyword research\n\n\nBusiness reporting\nPower BI, Tableau, Quarto, SPSS\n\n\nSearch marketing\nSemrush, Ahrefs, Google Trends; competitor and content analysis"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "Education",
+    "text": "Education\n\nCal Poly Pomona — M.S. in Digital Marketing & Analytics, in progress; expected August 2027.\nPepperdine University, Graziadio Business School — M.S. in Business Analytics, August 2022.\nUniversity of Arizona — B.S., double major in Information Science & Technology and Information Science & E-Society, August 2020."
+  },
+  {
+    "objectID": "index.html#explore-this-website",
+    "href": "index.html#explore-this-website",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "Explore this website",
+    "text": "Explore this website\n\nDashboard Case 31 member insights, computed from the course dataset.\nCSS / SCSS Working styles, code examples, and design decisions.\nListings A searchable, categorized collection of project examples."
+  },
+  {
+    "objectID": "index.html#how-this-practice-site-supports-my-portfolio",
+    "href": "index.html#how-this-practice-site-supports-my-portfolio",
+    "title": "Yujia Luo | Marketing Analytics",
+    "section": "How this practice site supports my portfolio",
+    "text": "How this practice site supports my portfolio\nThis site demonstrates four separate website components. In a later portfolio, I can retain these components under a “Website Practice” dropdown while organizing completed work under Digital Marketing Projects, Marketing Analytics Projects, and Resume. The practice site does not claim that a proposed client study or a future GA4 report has already been completed."
+  },
+  {
+    "objectID": "projects/case31.html",
+    "href": "projects/case31.html",
+    "title": "Case 31: Member Insights",
+    "section": "",
+    "text": "Which member-service awareness gaps deserve attention, and how do members rate employee service?"
+  },
+  {
+    "objectID": "projects/case31.html#business-question",
+    "href": "projects/case31.html#business-question",
+    "title": "Case 31: Member Insights",
+    "section": "",
+    "text": "Which member-service awareness gaps deserve attention, and how do members rate employee service?"
+  },
+  {
+    "objectID": "projects/case31.html#data-and-method",
+    "href": "projects/case31.html#data-and-method",
+    "title": "Case 31: Member Insights",
+    "section": "Data and method",
+    "text": "Data and method\nThis project uses the 128-record cleaned CSV from my Case 31 data-preparation assignment. The dashboard computes descriptive percentages for service awareness (Q13–Q26), employee agreement (Q3–Q6), and headquarters-area comparisons (Q38). Missing or invalid values are excluded from the denominator for the affected measure. The source questionnaire provides the item definitions."
+  },
+  {
+    "objectID": "projects/case31.html#audience-and-intended-use",
+    "href": "projects/case31.html#audience-and-intended-use",
+    "title": "Case 31: Member Insights",
+    "section": "Audience and intended use",
+    "text": "Audience and intended use\nThe intended audience is a credit union marketing or member-services manager. The dashboard supports choosing topics for member communication and identifying areas for follow-up research. These descriptive results do not establish what causes borrowing behavior.\nOpen the Case 31 dashboard"
+  },
+  {
+    "objectID": "projects/seo.html",
+    "href": "projects/seo.html",
+    "title": "Local SEO: Audit Plan",
+    "section": "",
+    "text": "Project plan. This page presents an approach, not measured client outcomes. It contains no private client data."
+  },
+  {
+    "objectID": "projects/seo.html#status",
+    "href": "projects/seo.html#status",
+    "title": "Local SEO: Audit Plan",
+    "section": "",
+    "text": "Project plan. This page presents an approach, not measured client outcomes. It contains no private client data."
+  },
+  {
+    "objectID": "projects/seo.html#managerial-problem-and-audience",
+    "href": "projects/seo.html#managerial-problem-and-audience",
+    "title": "Local SEO: Audit Plan",
+    "section": "Managerial problem and audience",
+    "text": "Managerial problem and audience\nA local service business needs to understand whether customers can discover its services and reach an inquiry page. The intended audience is the business owner and marketing team."
+  },
+  {
+    "objectID": "projects/seo.html#research-questions",
+    "href": "projects/seo.html#research-questions",
+    "title": "Local SEO: Audit Plan",
+    "section": "Research questions",
+    "text": "Research questions\n\nWhich relevant search topics have no clearly matched service page?\nWhich technical or content issues interfere with discovery?\nHow could consultation actions be measured after access and event definitions are verified?"
+  },
+  {
+    "objectID": "projects/seo.html#proposed-data-and-methods",
+    "href": "projects/seo.html#proposed-data-and-methods",
+    "title": "Local SEO: Audit Plan",
+    "section": "Proposed data and methods",
+    "text": "Proposed data and methods\nUse a dated public-page inventory, keyword exports with documented settings, a competitor comparison, and an issue-priority matrix. If authorized GA4 or Search Console access becomes available, validate coverage before comparing performance. Prioritize recommendations by business relevance and implementation effort."
+  },
+  {
+    "objectID": "projects/seo.html#expected-impact",
+    "href": "projects/seo.html#expected-impact",
+    "title": "Local SEO: Audit Plan",
+    "section": "Expected impact",
+    "text": "Expected impact\nAn actionable audit should help the team select content and technical improvements. Any claim of increased inquiries would require later observations and an appropriate evaluation design."
+  }
+]

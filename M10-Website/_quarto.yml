@@ -1,0 +1,42 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "projects/*.qmd"
+  resources:
+    - data/case31.csv
+website:
+  title: "Yujia Luo"
+  description: "Marketing analytics and Quarto website practice by Yujia Luo."
+  navbar:
+    background: "#122d3d"
+    foreground: "#ffffff"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: dashboard.qmd
+        text: Dashboard
+      - href: css-scss.qmd
+        text: CSS / SCSS
+      - href: listings.qmd
+        text: Listings
+    right:
+      - href: submission.qmd
+        text: Submission
+  page-footer:
+    left: "Yujia Luo · IBM 6500 · Fall 2026"
+    right: "Built with Quarto"
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    css: styles.css
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    lang: en
+    fig-format: svg
+execute:
+  warning: false
+  echo: false

@@ -1,0 +1,19 @@
+---
+title: "Case 31: Member Insights"
+description: "An executed dashboard of service awareness and employee ratings."
+categories: [Marketing Analytics, Survey Research]
+---
+
+## Business question
+
+Which member-service awareness gaps deserve attention, and how do members rate employee service?
+
+## Data and method
+
+This project uses the 128-record cleaned CSV from my Case 31 data-preparation assignment. The dashboard computes descriptive percentages for service awareness (Q13–Q26), employee agreement (Q3–Q6), and headquarters-area comparisons (Q38). Missing or invalid values are excluded from the denominator for the affected measure. The source questionnaire provides the item definitions.
+
+## Audience and intended use
+
+The intended audience is a credit union marketing or member-services manager. The dashboard supports choosing topics for member communication and identifying areas for follow-up research. These descriptive results do not establish what causes borrowing behavior.
+
+[Open the Case 31 dashboard](../dashboard.qmd){.badge-link}

@@ -1,0 +1,61 @@
+---
+title: "Organizing projects with Listings"
+subtitle: "From individual reports to an explorable portfolio"
+listing:
+  id: project-list
+  contents: projects
+  type: grid
+  grid-columns: 2
+  sort: "title asc"
+  fields: [title, description, categories]
+  categories: true
+  filter-ui: true
+  sort-ui: true
+  page-size: 6
+---
+
+## What a listing provides
+
+A Quarto listing builds a collection of links from project documents and their metadata. Instead of manually rebuilding a project index every time I add a report, I can place a QMD in a selected directory and supply its title, description, and categories. The next website render updates the collection.
+
+For my portfolio, I can maintain separate listings for Digital Marketing Projects and Marketing Analytics Projects. A future GA4 website-traffic analysis and a Revealjs presentation can appear as projects within Marketing Analytics rather than becoming separate top-level tabs.
+
+## Working project collection
+
+Use the category controls or search box to explore these examples. The Case 31 project has computed results. The SEO and GA4 entries are clearly labeled project plans, so they do not imply completed client analysis.
+
+::: {#project-list}
+:::
+
+## How this page is generated
+
+```yaml
+listing:
+  id: project-list
+  contents: projects
+  type: grid
+  grid-columns: 2
+  sort: "title asc"
+  fields: [title, description, categories]
+  categories: true
+  filter-ui: true
+  sort-ui: true
+```
+
+Each project is a separate document. For example:
+
+```yaml
+title: "Case 31: Member Insights"
+description: "An executed dashboard of service awareness and employee ratings."
+categories: [Marketing Analytics, Survey Research]
+```
+
+The directory supplies the content. The `fields` setting chooses the information shown on each card; `categories` groups related work; `filter-ui` provides text search; and `sort-ui` lets the reader change the order. A listing is a discovery layer, while a dashboard is a focused analytical view.
+
+## Design choices for the final portfolio
+
+I would lead each project with a managerial question, document the data and methods, and distinguish evidence from recommendations. A short description helps a hiring manager decide which project to open. Consistent categories make SEO, survey research, and web analytics easy to compare. As the collection grows, pagination can keep the page manageable.
+
+## Reference
+
+[Quarto: Document Listings](https://quarto.org/docs/websites/website-listings.html), accessed November 27, 2026.

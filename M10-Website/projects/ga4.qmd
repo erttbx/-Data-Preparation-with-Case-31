@@ -1,0 +1,25 @@
+---
+title: "Portfolio Traffic: GA4 Measurement Plan"
+description: "A proposed project for measuring how visitors explore and use this portfolio."
+categories: [Marketing Analytics, Web Analytics]
+---
+
+## Status and placement
+
+**Measurement plan.** GA4 is not installed in this practice build, and no traffic metrics are claimed. This project belongs inside the future Marketing Analytics collection.
+
+## Managerial question and audience
+
+Which portfolio pages help a recruiter or hiring manager discover relevant work and continue to a resume or project report?
+
+## Proposed data and methods
+
+After a GA4 property and measurement ID are supplied, verify installation and event behavior before collecting a baseline. Summarize users, sessions, engagement, page paths, and validated resume or project-link actions. Compare device categories and acquisition channels only when counts and date ranges support a useful comparison.
+
+## Expected impact and limitations
+
+The analysis would inform navigation and content improvements. Low traffic, consent choices, internal visits, and incomplete event coverage can affect interpretation. Describe observed associations without claiming that a page change caused a behavioral difference.
+
+## Presentation plan
+
+A Revealjs presentation could summarize the business question, validated data coverage, visual findings, limitations, and recommendations. It can be linked from this project within Marketing Analytics in the final portfolio.

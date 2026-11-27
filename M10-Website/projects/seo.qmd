@@ -1,0 +1,27 @@
+---
+title: "Local SEO: Audit Plan"
+description: "A proposed workflow for connecting search visibility to consultation inquiries."
+categories: [Digital Marketing, SEO]
+---
+
+## Status
+
+**Project plan.** This page presents an approach, not measured client outcomes. It contains no private client data.
+
+## Managerial problem and audience
+
+A local service business needs to understand whether customers can discover its services and reach an inquiry page. The intended audience is the business owner and marketing team.
+
+## Research questions
+
+1. Which relevant search topics have no clearly matched service page?
+2. Which technical or content issues interfere with discovery?
+3. How could consultation actions be measured after access and event definitions are verified?
+
+## Proposed data and methods
+
+Use a dated public-page inventory, keyword exports with documented settings, a competitor comparison, and an issue-priority matrix. If authorized GA4 or Search Console access becomes available, validate coverage before comparing performance. Prioritize recommendations by business relevance and implementation effort.
+
+## Expected impact
+
+An actionable audit should help the team select content and technical improvements. Any claim of increased inquiries would require later observations and an appropriate evaluation design.

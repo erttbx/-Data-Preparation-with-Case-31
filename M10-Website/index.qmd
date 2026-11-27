@@ -1,0 +1,66 @@
+---
+title: "Yujia Luo | Marketing Analytics"
+pagetitle: "Yujia Luo | Home"
+body-classes: home-page
+toc: false
+---
+
+::: {.hero .hero-grid}
+::: {}
+[MARKETING · ANALYTICS · CUSTOMER INSIGHTS]{.eyebrow}
+
+# Turning customer data into clear decisions.
+
+I’m Yujia Luo, a graduate student in Digital Marketing & Analytics at Cal Poly Pomona. My interests connect search marketing, customer research, and practical business analysis.
+
+[Explore the dashboard](dashboard.qmd){.badge-link}
+[Browse project examples](listings.qmd){.badge-link}
+:::
+::: {.portrait-placeholder}
+[YL]{.monogram}
+
+**Profile photograph pending**
+
+[This draft uses initials until my selected photograph is added.]{.small-note}
+:::
+:::
+
+## About me
+
+My background combines information science, business analytics, and digital marketing. I have experience using data to understand customer behavior, evaluate marketing activity, and support operational decisions. I want to make analytical work useful to managers through clear explanations and reproducible reports.
+
+## Career direction
+
+My goal is to work as a **Marketing Analyst or Search Engine Marketing Specialist**, using SEO, paid search, and customer insights to improve how people discover and engage with a business. I am especially interested in connecting search visibility to meaningful customer actions rather than reporting traffic alone.
+
+## Skills
+
+| Area | Tools and applications |
+|---|---|
+| Data analysis | Python, R, SQL, Excel; cleaning, summarizing, and visualizing data |
+| Marketing measurement | GA4, Looker Studio, SEO audits, keyword research |
+| Business reporting | Power BI, Tableau, Quarto, SPSS |
+| Search marketing | Semrush, Ahrefs, Google Trends; competitor and content analysis |
+
+## Education
+
+- **Cal Poly Pomona** — M.S. in Digital Marketing & Analytics, in progress; expected August 2027.
+- **Pepperdine University, Graziadio Business School** — M.S. in Business Analytics, August 2022.
+- **University of Arizona** — B.S., double major in Information Science & Technology and Information Science & E-Society, August 2020.
+
+## Explore this website
+
+::: {.page-links}
+[**Dashboard**
+Case 31 member insights, computed from the course dataset.](dashboard.qmd)
+
+[**CSS / SCSS**
+Working styles, code examples, and design decisions.](css-scss.qmd)
+
+[**Listings**
+A searchable, categorized collection of project examples.](listings.qmd)
+:::
+
+## How this practice site supports my portfolio
+
+This site demonstrates four separate website components. In a later portfolio, I can retain these components under a “Website Practice” dropdown while organizing completed work under Digital Marketing Projects, Marketing Analytics Projects, and Resume. The practice site does not claim that a proposed client study or a future GA4 report has already been completed.

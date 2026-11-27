@@ -1,0 +1,117 @@
+---
+title: "Styling with CSS & SCSS"
+subtitle: "A visual system that supports readable analytical work"
+---
+
+## What each layer does
+
+CSS controls the appearance of the generated HTML: spacing, color, typography, layout, and responsive behavior. SCSS adds variables, nesting, and reusable mixins before being compiled to CSS. Visitors receive compiled CSS; they do not need an SCSS compiler.
+
+| File | Responsibility | Example on this site |
+|---|---|---|
+| `_quarto.yml` | Connect content, navigation, formats, and theme files | Four separate top-level pages |
+| `theme.scss` | Set Quarto/Bootstrap theme variables and reusable rules | Teal primary color and insight panels |
+| `styles.css` | Add targeted styles for page components | Home layout, focus outlines, and mobile stacking |
+
+## Connect the theme to Quarto
+
+```yaml
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    css: styles.css
+    toc: true
+    code-copy: true
+```
+
+Quarto starts with the Cosmo theme, applies my SCSS customizations, and loads the additional CSS file. Keeping these settings in the project configuration gives the regular website pages a consistent appearance.
+
+## SCSS: variables, mixins, and nesting
+
+This example is implemented in `theme.scss`:
+
+```scss
+/*-- scss:defaults --*/
+$primary: #146b72;
+$body-color: #182e3c;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+$accent: #146b72;
+@mixin panel-accent($color) {
+  border-left: 4px solid $color;
+  padding: 1.1rem 1.3rem;
+  background: mix(white, $color, 94%);
+}
+.insight-panel {
+  @include panel-accent($accent);
+  border-radius: 0 .5rem .5rem 0;
+  h3 { color: $accent; margin-top: 0; }
+}
+```
+
+The `$accent` variable avoids repeating a color value. The mixin bundles panel rules for reuse. The nested `h3` selector targets headings inside the insight panel. Quarto compiles these instructions during rendering.
+
+::: {.insight-panel}
+### Live SCSS example
+
+This panel uses the actual `.insight-panel` class above. Its colored edge and heading help a reader find an interpretation after a chart.
+:::
+
+## CSS: a reusable metric card
+
+```css
+.demo-card {
+  padding: 1.2rem;
+  border: 1px solid #d9e3e8;
+  border-radius: .7rem;
+  background: #f4f8fa;
+  max-width: 35rem;
+}
+.metric-value {
+  font-size: 2rem;
+  color: #146b72;
+  font-weight: 700;
+}
+```
+
+::: {.demo-card}
+**Illustrative metric card**
+
+[128]{.metric-value}
+
+Records in the provided Case 31 analysis file. This is a file count, not the textbook’s reported usable-response total.
+:::
+
+The class selector is reusable on multiple elements. A class is preferable to an ID for repeated cards, because an ID should identify a single element on a page.
+
+## Responsive layout and accessibility
+
+```css
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 3rem;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .page-links { grid-template-columns: 1fr; }
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #cb7a24;
+  outline-offset: 4px;
+}
+```
+
+The desktop homepage places the biography next to the photo area. On narrow screens, the elements stack into one column. Relative font sizes, visible keyboard focus, readable text colors, meaningful link labels, and semantic headings make the site easier to use. Color accompanies text and does not serve as the only carrier of meaning.
+
+## Scope, cascade, and maintenance
+
+A rule such as `h1` applies broadly; `.hero h1` is more specific and only changes the homepage hero. I use component classes to limit unintended effects and avoid `!important` except where the link style needs to remain readable on a filled background. After changing a shared rule, I review all regular pages and the dashboard because the dashboard has its own layout.
+
+To change the visual identity, I can update `$primary` and `$accent` in the SCSS file and the matching custom CSS colors, then render again. To add a new component, I can create a descriptive class instead of embedding repeated inline styles in each QMD.
+
+## Reference
+
+[Quarto: HTML Theming](https://quarto.org/docs/output-formats/html-themes.html), accessed November 27, 2026.
