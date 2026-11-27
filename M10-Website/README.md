@@ -20,9 +20,9 @@ The Python script executes all authored analysis chunks in `source/dashboard-tem
 
 This is the Hands-on Website Practice assignment (called M10 in the instruction page and M11 on the supplied Canvas submission page). It is separate from the Portfolio Website Project Proposal. SEO and GA4 listing entries are proposals, not completed empirical studies.
 
-## Pending personal asset
+## Personal profile
 
-A selected photograph must replace the labeled initials panel on Home before final submission. No stock or generated image is presented as the student.
+The homepage uses the portrait and introduction supplied on November 27, 2026: MSDM Class of 2027, interest in AI for one-person businesses, AI-powered entrepreneurship and website development, true-crime series, collaborative teamwork, and CPP email.
 
 ## Publishing
 

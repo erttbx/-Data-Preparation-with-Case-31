@@ -18,7 +18,7 @@
     "href": "submission.html#website-components",
     "title": "Hands-on Website Practice",
     "section": "Website components",
-    "text": "Website components\n\n\n\nComponent\nDirect link\nWhat it demonstrates\n\n\n\n\nHome\nHome page\nBiography, career direction, skills, and education; selected photograph still pending\n\n\nDashboard\nCase 31 dashboard\nNative Quarto dashboard with value boxes, charts, tables, and methods\n\n\nCSS / SCSS\nStyling page\nCSS rules, SCSS variables/mixins, responsive layout, and live styling examples\n\n\nListings\nListings page\nAutomatically generated project cards with categories, search, and sorting"
+    "text": "Website components\n\n\n\nComponent\nDirect link\nWhat it demonstrates\n\n\n\n\nHome\nHome page\nSelected portrait, biography, career direction, skills, and education\n\n\nDashboard\nCase 31 dashboard\nNative Quarto dashboard with value boxes, charts, tables, and methods\n\n\nCSS / SCSS\nStyling page\nCSS rules, SCSS variables/mixins, responsive layout, and live styling examples\n\n\nListings\nListings page\nAutomatically generated project cards with categories, search, and sorting"
   },
   {
     "objectID": "submission.html#dashboard-evidence",
@@ -191,51 +191,72 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "",
-    "text": "MARKETING · ANALYTICS · CUSTOMER INSIGHTS\n\n\nI’m Yujia Luo, a graduate student in Digital Marketing & Analytics at Cal Poly Pomona. My interests connect search marketing, customer research, and practical business analysis.\nExplore the dashboard Browse project examples\n\n\n\nYL\nProfile photograph pending\nThis draft uses initials until my selected photograph is added."
+    "text": "MSDM · CLASS OF 2027 · CAL POLY POMONA\n\n\nI’m Yujia Luo, a Digital Marketing & Analytics graduate student at Cal Poly Pomona. I’m curious about how AI can help a one-person business handle accounting, marketing, website development, and everyday operations.\nExplore the dashboard Browse project examples\n\n\n\n\n\n\nYujia Luo wearing a navy blazer and white blouse.\n\n\nYujia Luo · MSDM, Class of 2027"
   },
   {
     "objectID": "index.html#about-me",
     "href": "index.html#about-me",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "About me",
-    "text": "About me\nMy background combines information science, business analytics, and digital marketing. I have experience using data to understand customer behavior, evaluate marketing activity, and support operational decisions. I want to make analytical work useful to managers through clear explanations and reproducible reports."
+    "text": "About me\nMy name is Yujia Luo. I am part of the MSDM Class of 2027 at Cal Poly Pomona. I enjoy exploring how digital tools can connect marketing, analytics, and business operations.\nA fun fact about me: I enjoy watching M2 Archive and other true-crime series."
+  },
+  {
+    "objectID": "index.html#a-marketing-question-i-want-to-explore",
+    "href": "index.html#a-marketing-question-i-want-to-explore",
+    "title": "Yujia Luo | AI & Marketing Analytics",
+    "section": "A marketing question I want to explore",
+    "text": "A marketing question I want to explore\nHow can AI be used to run a one-person business?\nFor example, how can AI assist with accounting, marketing, website development, and other business operations? I am interested in understanding which tasks AI can support, where human judgment is still needed, and how a small business can put these tools into a practical workflow."
   },
   {
     "objectID": "index.html#career-direction",
     "href": "index.html#career-direction",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "Career direction",
-    "text": "Career direction\nMy goal is to work as a Marketing Analyst or Search Engine Marketing Specialist, using SEO, paid search, and customer insights to improve how people discover and engage with a business. I am especially interested in connecting search visibility to meaningful customer actions rather than reporting traffic alone."
+    "text": "Career direction\nI would like to explore AI-powered entrepreneurship and website development. I want to connect my interest in AI with digital marketing and analytical communication, and create useful websites that help people understand information and take action."
   },
   {
     "objectID": "index.html#skills",
     "href": "index.html#skills",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "Skills",
-    "text": "Skills\n\n\n\n\n\n\n\nArea\nTools and applications\n\n\n\n\nData analysis\nPython, R, SQL, Excel; cleaning, summarizing, and visualizing data\n\n\nMarketing measurement\nGA4, Looker Studio, SEO audits, keyword research\n\n\nBusiness reporting\nPower BI, Tableau, Quarto, SPSS\n\n\nSearch marketing\nSemrush, Ahrefs, Google Trends; competitor and content analysis"
+    "text": "Skills\n\n\n\n\n\n\n\nArea\nSkills and tools\n\n\n\n\nData analysis\nPython, R, SQL, Excel; data preparation and descriptive analysis\n\n\nMarketing analytics\nGA4, Looker Studio, SEO and keyword research\n\n\nAnalytical communication\nQuarto, dashboards, data visualization, and clear reporting\n\n\nBusiness intelligence\nPower BI, Tableau, and SPSS"
   },
   {
     "objectID": "index.html#education",
     "href": "index.html#education",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "Education",
-    "text": "Education\n\nCal Poly Pomona — M.S. in Digital Marketing & Analytics, in progress; expected August 2027.\nPepperdine University, Graziadio Business School — M.S. in Business Analytics, August 2022.\nUniversity of Arizona — B.S., double major in Information Science & Technology and Information Science & E-Society, August 2020."
+    "text": "Education\nCalifornia State Polytechnic University, Pomona\nM.S. in Digital Marketing & Analytics (MSDM) · Class of 2027"
+  },
+  {
+    "objectID": "index.html#what-i-bring-to-a-team",
+    "href": "index.html#what-i-bring-to-a-team",
+    "title": "Yujia Luo | AI & Marketing Analytics",
+    "section": "What I bring to a team",
+    "text": "What I bring to a team\nI am a patient, positive, and collaborative teammate who values cooperation, encourages everyone to share their ideas, and helps create a respectful and productive team experience."
   },
   {
     "objectID": "index.html#explore-this-website",
     "href": "index.html#explore-this-website",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "Explore this website",
     "text": "Explore this website\n\nDashboard Case 31 member insights, computed from the course dataset.\nCSS / SCSS Working styles, code examples, and design decisions.\nListings A searchable, categorized collection of project examples."
   },
   {
+    "objectID": "index.html#contact",
+    "href": "index.html#contact",
+    "title": "Yujia Luo | AI & Marketing Analytics",
+    "section": "Contact",
+    "text": "Contact\nEmail: yujialuo@cpp.edu"
+  },
+  {
     "objectID": "index.html#how-this-practice-site-supports-my-portfolio",
     "href": "index.html#how-this-practice-site-supports-my-portfolio",
-    "title": "Yujia Luo | Marketing Analytics",
+    "title": "Yujia Luo | AI & Marketing Analytics",
     "section": "How this practice site supports my portfolio",
-    "text": "How this practice site supports my portfolio\nThis site demonstrates four separate website components. In a later portfolio, I can retain these components under a “Website Practice” dropdown while organizing completed work under Digital Marketing Projects, Marketing Analytics Projects, and Resume. The practice site does not claim that a proposed client study or a future GA4 report has already been completed."
+    "text": "How this practice site supports my portfolio\nThis site demonstrates four separate website components. In a later portfolio, I can retain these components under a “Website Practice” dropdown while organizing completed work under Digital Marketing Projects, Marketing Analytics Projects, and Resume. Proposed studies are clearly labeled so visitors can distinguish plans from completed analysis."
   },
   {
     "objectID": "projects/case31.html",

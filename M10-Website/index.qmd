@@ -1,5 +1,5 @@
 ---
-title: "Yujia Luo | Marketing Analytics"
+title: "Yujia Luo | AI & Marketing Analytics"
 pagetitle: "Yujia Luo | Home"
 body-classes: home-page
 toc: false
@@ -7,46 +7,55 @@ toc: false
 
 ::: {.hero .hero-grid}
 ::: {}
-[MARKETING · ANALYTICS · CUSTOMER INSIGHTS]{.eyebrow}
+[MSDM · CLASS OF 2027 · CAL POLY POMONA]{.eyebrow}
 
-# Turning customer data into clear decisions.
+# Exploring AI-powered entrepreneurship.
 
-I’m Yujia Luo, a graduate student in Digital Marketing & Analytics at Cal Poly Pomona. My interests connect search marketing, customer research, and practical business analysis.
+I’m Yujia Luo, a Digital Marketing & Analytics graduate student at Cal Poly Pomona. I’m curious about how AI can help a one-person business handle accounting, marketing, website development, and everyday operations.
 
 [Explore the dashboard](dashboard.qmd){.badge-link}
 [Browse project examples](listings.qmd){.badge-link}
 :::
-::: {.portrait-placeholder}
-[YL]{.monogram}
+::: {.portrait-wrap}
+![Yujia Luo wearing a navy blazer and white blouse.](images/yujia-luo.png){.profile-photo fig-alt="Professional portrait of Yujia Luo in a navy blazer."}
 
-**Profile photograph pending**
-
-[This draft uses initials until my selected photograph is added.]{.small-note}
+[Yujia Luo · MSDM, Class of 2027]{.portrait-caption}
 :::
 :::
 
 ## About me
 
-My background combines information science, business analytics, and digital marketing. I have experience using data to understand customer behavior, evaluate marketing activity, and support operational decisions. I want to make analytical work useful to managers through clear explanations and reproducible reports.
+My name is **Yujia Luo**. I am part of the **MSDM Class of 2027** at Cal Poly Pomona. I enjoy exploring how digital tools can connect marketing, analytics, and business operations.
+
+A fun fact about me: I enjoy watching **M2 Archive and other true-crime series**.
+
+## A marketing question I want to explore
+
+**How can AI be used to run a one-person business?**
+
+For example, how can AI assist with accounting, marketing, website development, and other business operations? I am interested in understanding which tasks AI can support, where human judgment is still needed, and how a small business can put these tools into a practical workflow.
 
 ## Career direction
 
-My goal is to work as a **Marketing Analyst or Search Engine Marketing Specialist**, using SEO, paid search, and customer insights to improve how people discover and engage with a business. I am especially interested in connecting search visibility to meaningful customer actions rather than reporting traffic alone.
+I would like to explore **AI-powered entrepreneurship and website development**. I want to connect my interest in AI with digital marketing and analytical communication, and create useful websites that help people understand information and take action.
 
 ## Skills
 
-| Area | Tools and applications |
+| Area | Skills and tools |
 |---|---|
-| Data analysis | Python, R, SQL, Excel; cleaning, summarizing, and visualizing data |
-| Marketing measurement | GA4, Looker Studio, SEO audits, keyword research |
-| Business reporting | Power BI, Tableau, Quarto, SPSS |
-| Search marketing | Semrush, Ahrefs, Google Trends; competitor and content analysis |
+| Data analysis | Python, R, SQL, Excel; data preparation and descriptive analysis |
+| Marketing analytics | GA4, Looker Studio, SEO and keyword research |
+| Analytical communication | Quarto, dashboards, data visualization, and clear reporting |
+| Business intelligence | Power BI, Tableau, and SPSS |
 
 ## Education
 
-- **Cal Poly Pomona** — M.S. in Digital Marketing & Analytics, in progress; expected August 2027.
-- **Pepperdine University, Graziadio Business School** — M.S. in Business Analytics, August 2022.
-- **University of Arizona** — B.S., double major in Information Science & Technology and Information Science & E-Society, August 2020.
+**California State Polytechnic University, Pomona**  
+M.S. in Digital Marketing & Analytics (MSDM) · **Class of 2027**
+
+## What I bring to a team
+
+I am a patient, positive, and collaborative teammate who values cooperation, encourages everyone to share their ideas, and helps create a respectful and productive team experience.
 
 ## Explore this website
 
@@ -61,6 +70,10 @@ Working styles, code examples, and design decisions.](css-scss.qmd)
 A searchable, categorized collection of project examples.](listings.qmd)
 :::
 
+## Contact
+
+[Email: yujialuo@cpp.edu](mailto:yujialuo@cpp.edu)
+
 ## How this practice site supports my portfolio
 
-This site demonstrates four separate website components. In a later portfolio, I can retain these components under a “Website Practice” dropdown while organizing completed work under Digital Marketing Projects, Marketing Analytics Projects, and Resume. The practice site does not claim that a proposed client study or a future GA4 report has already been completed.
+This site demonstrates four separate website components. In a later portfolio, I can retain these components under a “Website Practice” dropdown while organizing completed work under Digital Marketing Projects, Marketing Analytics Projects, and Resume. Proposed studies are clearly labeled so visitors can distinguish plans from completed analysis.

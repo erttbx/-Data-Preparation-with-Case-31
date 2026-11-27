@@ -5,7 +5,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #cb7a24; outline-offs
 .eyebrow { color: #146b72; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
 .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; max-width: 14ch; }
 .lead { font-size: 1.2rem; max-width: 52ch; color: #385464; }
-.hero-grid { display: grid; grid-template-columns: 1fr 230px; gap: 3rem; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: center; }
 .portrait-placeholder { min-height: 260px; border: 1px dashed #8ca9b8; background: #edf4f7; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 1rem; padding: 1.3rem; text-align: center; }
 .monogram { font-size: 4rem; font-weight: 700; color: #146b72; }
 .small-note { font-size: .88rem; color: #476373; }
@@ -20,3 +20,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #cb7a24; outline-offs
 @media print { .navbar, #quarto-margin-sidebar { display: none; } }
 
 .home-page #title-block-header { display: none; }
+
+.profile-photo { width: 100%; height: auto; border-radius: .7rem; display: block; }
+.portrait-caption { display: block; font-size: .9rem; color: #476373; margin-top: .6rem; }
+.portrait-wrap figure { margin: 0; }
+.portrait-wrap figcaption { display: none; }

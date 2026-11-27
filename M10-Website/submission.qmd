@@ -19,7 +19,7 @@ The project is in its own `M10-Website` folder within my existing Case 31 reposi
 
 | Component | Direct link | What it demonstrates |
 |---|---|---|
-| Home | [Home page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/index.html) | Biography, career direction, skills, and education; selected photograph still pending |
+| Home | [Home page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/index.html) | Selected portrait, biography, career direction, skills, and education |
 | Dashboard | [Case 31 dashboard](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/dashboard.html) | Native Quarto dashboard with value boxes, charts, tables, and methods |
 | CSS / SCSS | [Styling page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/css-scss.html) | CSS rules, SCSS variables/mixins, responsive layout, and live styling examples |
 | Listings | [Listings page](https://erttbx.github.io/-Data-Preparation-with-Case-31/M10-Website/docs/listings.html) | Automatically generated project cards with categories, search, and sorting |
